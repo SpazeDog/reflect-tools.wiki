@@ -9,13 +9,13 @@ ______________________________
 The first thing to do, is to declare your module in the `AndroidManifest.xml` file. Sadly this is the one thing where we cannot make any abstraction. It has to be done individually for each mechanisms that you wish to enable support for. 
 
 ```xml
-<manifest ...
+<manifest ... >
 
     <!-- 
       This is needed to support Cydia Substrate -->
     <uses-permission android:name="cydia.permission.SUBSTRATE"/>
 
-    <application ...
+    <application ... >
 
         <!--
           This tells Cydia Substrate what class it should load -->
