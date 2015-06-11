@@ -49,7 +49,7 @@ public class MyModuleClass extends MyModuleClass {
      * Small hack to get around Cydia's badly statically designed structure. 
      */
     public final static void initialize() throws Throwable {
-        InitBridge.initialize( BridgeInitiater.class );
+        InitBridge.initialize( MyModuleClass.class );
     }
 
     @Override
@@ -98,3 +98,5 @@ protected void onProcessInit(Context context, String packageName, String process
 ```
 
 The above code will work regardless of whether the user has Xposed Framework or Cydia Substrate installed.
+
+The only announce here, is that the `Cydia Substrate` people decided to use a static initiator method in a language that does not play well with static classes, hence the small hack in our `MyModuleClass` class. There is no way to statically locate child classes, which is why we need to manually parse it. It's only 3 additional lines of code, but it could have been avoided if `Cydia` had used interfaces like `Xposed`. 
