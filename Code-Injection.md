@@ -27,7 +27,7 @@ The first thing to do, is to declare your module in the `AndroidManifest.xml` fi
         <meta-data android:value="30+" android:name="xposedminversion" />
         <meta-data android:value="A Description" android:name="xposeddescription" />
 
-    </application
+    </application>
 
 </manifest>
 ```
