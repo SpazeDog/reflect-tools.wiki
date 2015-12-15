@@ -39,23 +39,38 @@ The above examples uses shortcuts via `ReflectClass`, but there are actually spe
 **Example 2**
 
 ```java
-// Find class by name
-ReflectClass rclass = ReflectClass.fromName("some.restricted.Class");
+package some.package;
 
-// Find a method within this class
-ReflectMethod rmethod = rclass.findMethod("methodName", String.class, "some.restricted.DataType");
+public class Class1 {
+    public void callThis() {
 
-// Invoke this static method (We have no receiver attached, so we can only make static calls)
-Object result = rmethod.invoke(arg1, arg2);
+    }
+}
 
-// Find a constructor without parameters
-ReflectConstructor rConstructor = rclass.findConstructor();
+public class Class2 extends Class1 {
 
-// Invoke the constructor and add the instance as a receiver to the current `ReflectClass` instance.
-rConstructor.invoke(Result.RECEIVER);
+}
 
-// Invoke a non-static method (Now we have a receiver attached)
-rclass.invokeMethod("someMethod");
+/* ------------------------------------
+   Java Reflection */
+
+Class<?> clazz = Class.forName("some.package.Class2");
+Method callThis = clazz.getDeclaredMethod("callThis");
+Class2 receiver = new Class2();
+
+callThis.invoke(receiver);
+
+/*
+ * The above will fail because 'callThis' was not declared in 'Class2'
+ */
+
+/* ------------------------------------
+   ReflectTools */
+
+ReflectClass.instantiateName("some.package.Class2").invokeMethod("callThis");
+
+/*
+ * The above will work because ReflectTools works with classes as you normally would. 
+ * Anything that you can call/access normally, you can call/access with ReflectTools and some.
+ */
 ```
-
-As you can see in the above example, searching for Members with specific parameter types does not only except `Class` types. You can also parse the complete class name as a string and have ReflectTools look it up via reflection. This is useful when parsing hidden/restricted data types. 
