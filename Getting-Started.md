@@ -22,7 +22,7 @@ class ClassToReflect {
 }
 
 // Instantiate and store the instance
-ReflectClass rclass = instantiateClass(ClassToReflect.class);
+ReflectClass rclass = ReflectClass.instantiateClass(ClassToReflect.class);
 
 // Call the ReturnString method
 String output = rclass.invokeMethod("ReturnString", "Return this string");
@@ -57,3 +57,5 @@ rConstructor.invoke(Result.RECEIVER);
 // Invoke a non-static method (Now we have a receiver attached)
 rclass.invokeMethod("someMethod");
 ```
+
+As you can see in the above example, searching for Members with specific parameter types does not only except `Class` types. You can also parse the complete class name as a string and have ReflectTools look it up via reflection. This is useful when parsing hidden/restricted data types. 
