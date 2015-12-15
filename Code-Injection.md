@@ -138,6 +138,30 @@ It can some times be useful to be able to call a hooked class directly, bypassin
 ...
 ```
 
+
+**Checking Status**
+
+Checking the state of injection mechanisms on a device can some times also be helpful. ReflectTools has a set of data that can be used.
+
+1. Current state. Whether or not any injection mechanism was used to instantiate the abstraction layer. 
+2. Current mechanism. Which type of injection mechanism is being used on the device.
+
+Both of these can be used anywhere. They are not limited to be used from inside hooks.
+
+```java
+// Checks if any injection mechanism is active
+if (ReflectUtils.bridgeInitiated()) {
+    if (ReflectUtils.usesXposed()) {
+        // Xposed Framework is being used
+
+    } else if (ReflectUtils.usesCydia()) {
+        // Cydia Substrate is being used
+    }
+}
+```
+
+The last check does not have much purpose as the abstraction layer was build to avoid creating any mechanism specific code. There should be very little need for checking the specific mechanism being used. 
+
 **Documentation**
 
 Checkout the [Full Documentation Page](https://spazedog.github.io/reflect-tools/3.x/index.html) for further details.
