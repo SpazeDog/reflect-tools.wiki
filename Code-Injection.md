@@ -137,3 +137,7 @@ It can some times be useful to be able to call a hooked class directly, bypassin
 
 ...
 ```
+
+**Documentation**
+
+Checkout the [Full Documentation Page](https://spazedog.github.io/reflect-tools/3.x/index.html) for further details.
